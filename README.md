@@ -1,6 +1,6 @@
 # OpenUncensored for Nix
 
-This flake packages the OpenUncensored desktop AppImage for `x86_64-linux`.
+This flake packages the [OpenUncensored](https://openuncensored.com/) desktop AppImage for `x86_64-linux`.
 
 ## Run or install
 
