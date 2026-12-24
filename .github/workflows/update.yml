@@ -1,0 +1,38 @@
+name: Update OpenUncensored
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-openuncensored
+
+jobs:
+  update:
+    if: github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - name: Check for an update, build it, and push
+        shell: bash
+        run: |
+          ./update.sh
+
+          if git diff --quiet -- package.nix; then
+            exit 0
+          fi
+
+          nix build --no-link .#openuncensored
+          version=$(nix eval --raw .#openuncensored.version)
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.nix
+          git commit -m "Update OpenUncensored to ${version}"
+          git push
