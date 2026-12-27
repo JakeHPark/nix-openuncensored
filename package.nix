@@ -7,10 +7,10 @@
 
 let
   pname = "openuncensored";
-  version = "0.1.76";
+  version = "0.1.77";
   src = fetchurl {
     url = "https://github.com/OpenUncensored/desktop/releases/download/v${version}/OpenUncensored-${version}-linux-x86_64.AppImage";
-    hash = "sha256-CcgMs5RlOgD33GGfj2tsBdNH7P/IjSgoFVxLIbXfX+c=";
+    hash = "sha256-3Xt8p1lZ+OXErXDYSI+DmVJEP0dAHSUl1Z+2I6Olovs=";
   };
 
   contents = appimageTools.extract { inherit pname version src; };
